@@ -28,47 +28,47 @@
             width: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #f1f5f9;
+            background: #1e293b;
         }
         ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
+            background: #475569;
             border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
+            background: #64748b;
         }
     </style>
 </head>
-<body class="bg-slate-900 min-h-screen text-slate-100 flex flex-col overflow-x-hidden">
+<body class="bg-slate-950 min-h-screen text-slate-100 flex flex-col overflow-x-hidden">
 
     <!-- 상단 네비게이션 헤더 -->
-    <header class="bg-slate-800/80 backdrop-blur border-b border-slate-700/50 sticky top-0 z-30 px-6 py-4">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+    <header class="bg-slate-900/90 backdrop-blur border-b border-slate-800 sticky top-0 z-30 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
             <div class="flex items-center gap-3">
-                <div class="p-2.5 bg-indigo-600/20 text-indigo-400 rounded-xl border border-indigo-500/30">
-                    <i data-lucide="binary" class="w-6 h-6"></i>
+                <div class="p-2 bg-indigo-600/20 text-indigo-400 rounded-xl border border-indigo-500/30">
+                    <i data-lucide="binary" class="w-5 h-5"></i>
                 </div>
                 <div>
-                    <h1 class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-indigo-400 to-cyan-400 bg-clip-text text-transparent">
+                    <h1 class="text-lg font-extrabold tracking-tight bg-gradient-to-r from-indigo-400 to-cyan-400 bg-clip-text text-transparent">
                         HANOI TOWER SIMULATOR
                     </h1>
-                    <p class="text-xs text-slate-400">알고리즘 및 귀납적 사고 교육 도구</p>
+                    <p class="text-[11px] text-slate-400">알고리즘 및 귀납적 사고 교육용 도구</p>
                 </div>
             </div>
 
             <!-- 우측 제어 그룹 (원반 개수 & 사운드) -->
             <div class="flex flex-wrap items-center gap-3">
                 <!-- 사운드 토글 -->
-                <button id="btnSound" class="flex items-center gap-2 bg-slate-700 hover:bg-slate-600 px-3.5 py-2 rounded-xl border border-slate-600 transition text-sm text-slate-300">
-                    <i data-lucide="volume-2" class="w-4 h-4 text-emerald-400" id="soundIcon"></i>
+                <button id="btnSound" class="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg border border-slate-700 transition text-xs text-slate-300">
+                    <i data-lucide="volume-2" class="w-3.5 h-3.5 text-emerald-400" id="soundIcon"></i>
                     <span id="soundText" class="font-medium">소리 켬</span>
                 </button>
 
                 <!-- 원반 개수 조절 -->
-                <div class="flex items-center gap-3 bg-slate-950/80 p-1.5 px-3 rounded-xl border border-slate-700">
-                    <span class="text-xs font-semibold text-slate-400 whitespace-nowrap">원반 수:</span>
-                    <input type="range" id="diskCount" min="3" max="8" value="7" class="w-24 md:w-32 accent-indigo-500 cursor-pointer">
-                    <span id="diskCountVal" class="font-bold text-base text-yellow-400 w-6 text-center">7</span>
+                <div class="flex items-center gap-3 bg-slate-950 p-1 px-2.5 rounded-lg border border-slate-800">
+                    <span class="text-[11px] font-semibold text-slate-400 whitespace-nowrap">원반 수:</span>
+                    <input type="range" id="diskCount" min="3" max="8" value="7" class="w-20 sm:w-24 accent-indigo-500 cursor-pointer">
+                    <span id="diskCountVal" class="font-bold text-sm text-yellow-400 w-5 text-center">7</span>
                 </div>
             </div>
         </div>
@@ -81,75 +81,75 @@
         <div class="lg:col-span-4 flex flex-col gap-5">
             
             <!-- 진행 상태 보드 -->
-            <div class="bg-slate-800/50 rounded-2xl p-5 border border-slate-700/60 shadow-xl backdrop-blur-sm">
-                <h2 class="text-sm font-bold text-slate-300 mb-4 flex items-center gap-2">
-                    <i data-lucide="activity" class="w-4 h-4 text-indigo-400"></i>
+            <div class="bg-slate-900/60 rounded-xl p-4 border border-slate-850 shadow-xl backdrop-blur-sm">
+                <h2 class="text-xs font-bold text-slate-400 mb-3 flex items-center gap-1.5">
+                    <i data-lucide="activity" class="w-3.5 h-3.5 text-indigo-400"></i>
                     학습 진행 상황
                 </h2>
                 
-                <div class="grid grid-cols-2 gap-3 mb-4">
-                    <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-700/40 text-center">
-                        <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">현재 이동 횟수</span>
-                        <div id="moveCounter" class="text-3xl font-extrabold text-indigo-400 mt-1">0</div>
+                <div class="grid grid-cols-2 gap-3 mb-3">
+                    <div class="bg-slate-950/60 p-3 rounded-lg border border-slate-850 text-center">
+                        <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">현재 이동</span>
+                        <div id="moveCounter" class="text-2xl font-extrabold text-indigo-400 mt-0.5">0</div>
                     </div>
-                    <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-700/40 text-center">
-                        <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">최소 이동 공식 ($2^n - 1$)</span>
-                        <div id="minMoves" class="text-3xl font-extrabold text-emerald-400 mt-1">127</div>
+                    <div class="bg-slate-950/60 p-3 rounded-lg border border-slate-850 text-center">
+                        <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">최소 필요 ($2^n - 1$)</span>
+                        <div id="minMoves" class="text-2xl font-extrabold text-emerald-400 mt-0.5">127</div>
                     </div>
                 </div>
 
                 <!-- 현재 효율성 상태 바 -->
-                <div class="space-y-1 bg-slate-900/30 p-3 rounded-xl border border-slate-800">
-                    <div class="flex justify-between text-[11px] text-slate-400">
-                        <span>이동 효율성</span>
+                <div class="space-y-1 bg-slate-950/40 p-2.5 rounded-lg border border-slate-900">
+                    <div class="flex justify-between text-[10px] text-slate-400">
+                        <span>경로 효율성</span>
                         <span id="efficiencyText" class="font-semibold text-indigo-300">최적 경로 진행 중</span>
                     </div>
-                    <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
-                        <div id="efficiencyBar" class="bg-gradient-to-r from-indigo-500 to-emerald-500 h-1.5 rounded-full transition-all duration-300" style="width: 100%"></div>
+                    <div class="w-full bg-slate-950 rounded-full h-1 overflow-hidden">
+                        <div id="efficiencyBar" class="bg-gradient-to-r from-indigo-500 to-emerald-500 h-1 rounded-full transition-all duration-300" style="width: 100%"></div>
                     </div>
                 </div>
             </div>
 
             <!-- 자동 조작 및 탐색 장치 -->
-            <div class="bg-slate-800/50 rounded-2xl p-5 border border-slate-700/60 shadow-xl backdrop-blur-sm">
-                <h2 class="text-sm font-bold text-slate-300 mb-3.5 flex items-center gap-2">
-                    <i data-lucide="terminal" class="w-4 h-4 text-indigo-400"></i>
+            <div class="bg-slate-900/60 rounded-xl p-4 border border-slate-850 shadow-xl backdrop-blur-sm">
+                <h2 class="text-xs font-bold text-slate-400 mb-3 flex items-center gap-1.5">
+                    <i data-lucide="terminal" class="w-3.5 h-3.5 text-indigo-400"></i>
                     시뮬레이션 조작 패널
                 </h2>
 
                 <!-- 시뮬레이터 주요 동작 버튼 -->
-                <div class="grid grid-cols-3 gap-2 mb-4">
-                    <button id="btnPlay" class="flex flex-col items-center justify-center py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl transition-all shadow-lg shadow-indigo-950/50 border border-indigo-400/20">
-                        <i data-lucide="play" class="w-4 h-4 mb-1" id="playIcon"></i>
-                        <span id="playText" class="text-xs font-semibold">자동 시작</span>
+                <div class="grid grid-cols-3 gap-2 mb-3">
+                    <button id="btnPlay" class="flex flex-col items-center justify-center py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg transition-all shadow-md shadow-indigo-950/50 border border-indigo-400/20">
+                        <i data-lucide="play" class="w-3.5 h-3.5 mb-0.5" id="playIcon"></i>
+                        <span id="playText" class="text-[10px] font-semibold">자동 시작</span>
                     </button>
-                    <button id="btnStep" class="flex flex-col items-center justify-center py-2.5 bg-slate-700 hover:bg-slate-650 text-slate-200 rounded-xl transition border border-slate-600/50">
-                        <i data-lucide="skip-forward" class="w-4 h-4 mb-1"></i>
-                        <span class="text-xs font-semibold">1단계 진행</span>
+                    <button id="btnStep" class="flex flex-col items-center justify-center py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg transition border border-slate-700/50">
+                        <i data-lucide="skip-forward" class="w-3.5 h-3.5 mb-0.5"></i>
+                        <span class="text-[10px] font-semibold">1단계 진행</span>
                     </button>
-                    <button id="btnReset" class="flex flex-col items-center justify-center py-2.5 bg-rose-950/40 hover:bg-rose-900/60 text-rose-300 rounded-xl transition border border-rose-800/30">
-                        <i data-lucide="refresh-cw" class="w-4 h-4 mb-1"></i>
-                        <span class="text-xs font-semibold">처음으로</span>
+                    <button id="btnReset" class="flex flex-col items-center justify-center py-2 bg-rose-950/40 hover:bg-rose-900/60 text-rose-300 rounded-lg transition border border-rose-800/30">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5 mb-0.5"></i>
+                        <span class="text-[10px] font-semibold">처음으로</span>
                     </button>
                 </div>
 
                 <!-- 실시간 추천 힌트 시스템 -->
-                <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-700/60 mb-4 text-xs">
-                    <div class="flex items-center gap-2 text-yellow-400 font-semibold mb-1">
+                <div class="bg-slate-950/80 p-2.5 rounded-lg border border-slate-850 mb-3 text-[11px]">
+                    <div class="flex items-center gap-1.5 text-yellow-400 font-semibold mb-1">
                         <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
-                        <span>AI 추천 다음 한 수 (힌트)</span>
+                        <span>실시간 추천 힌트</span>
                     </div>
-                    <p id="hintText" class="text-slate-300">자동 시작을 누르거나 기둥을 선택하세요.</p>
+                    <p id="hintText" class="text-slate-400 leading-relaxed">자동 시작을 누르거나 기둥을 선택하세요.</p>
                 </div>
 
                 <!-- 시뮬레이션 속도 세팅 -->
                 <div>
-                    <div class="flex justify-between text-xs text-slate-400 mb-1">
-                        <span class="font-medium">동작 재생 속도</span>
+                    <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+                        <span class="font-medium">재생 속도</span>
                         <span id="speedVal" class="text-indigo-400 font-bold">1.0초 간격</span>
                     </div>
                     <input type="range" id="speedRange" min="100" max="2000" step="100" value="1000" class="w-full accent-indigo-500 cursor-pointer">
-                    <div class="flex justify-between text-[9px] text-slate-500 mt-0.5">
+                    <div class="flex justify-between text-[9px] text-slate-600 mt-0.5">
                         <span>초고속 (0.1초)</span>
                         <span>천천히 (2.0초)</span>
                     </div>
@@ -157,99 +157,99 @@
             </div>
 
             <!-- 학습 미션 및 룰 보드 -->
-            <div class="bg-slate-800/30 rounded-2xl p-5 border border-slate-700/40 text-xs text-slate-400 space-y-2.5">
-                <h3 class="font-bold text-slate-200 text-sm flex items-center gap-1.5">
-                    <i data-lucide="shield-alert" class="w-4 h-4 text-amber-500"></i>
-                    시뮬레이션 조작 팁
+            <div class="bg-slate-900/30 rounded-xl p-4 border border-slate-900 text-[11px] text-slate-400 space-y-2">
+                <h3 class="font-bold text-slate-300 text-xs flex items-center gap-1.5">
+                    <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-amber-500"></i>
+                    학습 가이드 규칙
                 </h3>
-                <ul class="space-y-1.5 list-disc pl-4 leading-relaxed">
-                    <li><strong class="text-indigo-300">직접 체험</strong>: 마우스나 손가락으로 원반을 드래그해서 다른 기둥으로 옮겨보세요. 기둥을 연속으로 클릭해도 움직입니다.</li>
-                    <li><strong class="text-amber-300">정렬 규칙</strong>: 큰 원반이 작은 원반 위로 올라갈 수 없습니다.</li>
+                <ul class="space-y-1 list-disc pl-4 leading-relaxed">
+                    <li><strong class="text-indigo-300">이동 방법</strong>: 원반을 마우스/손가락으로 드래그하거나, 기둥 영역을 터치하여 목적지로 보낼 수 있습니다.</li>
+                    <li><strong class="text-amber-300">정렬 규칙</strong>: 큰 원반은 절대 작은 원반 위로 올릴 수 없습니다.</li>
                 </ul>
             </div>
         </div>
 
         <!-- 오른쪽 패널: 시뮬레이션 가상 뷰어 및 멀티 탭 시스템 (8/12 영역) -->
-        <div class="lg:col-span-8 flex flex-col gap-6">
+        <div class="lg:col-span-8 flex flex-col gap-5">
             
             <!-- 시뮬레이터 메인 뷰포트 -->
-            <div class="bg-slate-950/80 rounded-2xl p-6 border border-slate-800 shadow-2xl flex flex-col justify-between min-h-[420px] relative overflow-hidden">
+            <div class="bg-slate-900/50 rounded-xl p-5 border border-slate-850 shadow-2xl flex flex-col justify-between min-h-[380px] relative overflow-hidden">
                 
                 <!-- 기둥 구조물 뷰어 헤더 -->
-                <div class="flex justify-between items-center border-b border-slate-800 pb-3">
-                    <div class="flex items-center gap-2">
-                        <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                        <p id="statusMessage" class="text-xs font-semibold text-slate-300">상태: 조작 대기 중</p>
+                <div class="flex justify-between items-center border-b border-slate-850 pb-2.5">
+                    <div class="flex items-center gap-1.5">
+                        <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <p id="statusMessage" class="text-xs font-semibold text-slate-400">상태: 조작 대기 중</p>
                     </div>
-                    <div id="completionBadge" class="hidden px-3 py-1 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold rounded-xl animate-bounce">
-                        🎉 목표 기둥 안착 완료!
+                    <div id="completionBadge" class="hidden px-2.5 py-0.5 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold rounded-lg animate-bounce">
+                        🎉 성공적으로 도달함!
                     </div>
                 </div>
 
                 <!-- 하노이의 탑 캔버스 -->
-                <div id="hanoiCanvas" class="flex justify-around items-end h-64 w-full relative select-none mt-6">
+                <div id="hanoiCanvas" class="flex justify-around items-end h-56 w-full relative select-none mt-4">
                     
                     <!-- 기둥 A -->
                     <div class="peg-zone relative flex flex-col justify-end items-center h-full w-1/3 cursor-pointer" data-peg="0">
-                        <div class="w-3.5 h-[190px] bg-gradient-to-b from-slate-600 to-slate-800 rounded-t shadow-inner relative transition-all duration-200 hover:from-indigo-500 hover:to-indigo-700" id="peg-stem-0"></div>
-                        <div class="absolute -top-7 left-1/2 -translate-x-1/2 text-xs font-bold bg-slate-800 border border-slate-700 px-3 py-0.5 rounded-full shadow-md text-indigo-300">A (출발)</div>
-                        <div class="w-11/12 h-3.5 bg-slate-800 rounded-lg shadow-md border border-slate-700/80"></div>
+                        <div class="w-2 h-[150px] bg-gradient-to-b from-slate-600 to-slate-800 rounded-t shadow-inner relative transition-all duration-200 hover:from-indigo-500 hover:to-indigo-700" id="peg-stem-0"></div>
+                        <div class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-bold bg-slate-850 border border-slate-800 px-2.5 py-0.5 rounded-full shadow-md text-indigo-300">A (출발)</div>
+                        <div class="w-10/12 h-2.5 bg-slate-850 rounded-md shadow-md border border-slate-800"></div>
                     </div>
 
                     <!-- 기둥 B -->
                     <div class="peg-zone relative flex flex-col justify-end items-center h-full w-1/3 cursor-pointer" data-peg="1">
-                        <div class="w-3.5 h-[190px] bg-gradient-to-b from-slate-600 to-slate-800 rounded-t shadow-inner relative transition-all duration-200 hover:from-indigo-500 hover:to-indigo-700" id="peg-stem-1"></div>
-                        <div class="absolute -top-7 left-1/2 -translate-x-1/2 text-xs font-bold bg-slate-800 border border-slate-700 px-3 py-0.5 rounded-full shadow-md text-emerald-300">B (경유)</div>
-                        <div class="w-11/12 h-3.5 bg-slate-800 rounded-lg shadow-md border border-slate-700/80"></div>
+                        <div class="w-2 h-[150px] bg-gradient-to-b from-slate-600 to-slate-800 rounded-t shadow-inner relative transition-all duration-200 hover:from-indigo-500 hover:to-indigo-700" id="peg-stem-1"></div>
+                        <div class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-bold bg-slate-850 border border-slate-800 px-2.5 py-0.5 rounded-full shadow-md text-emerald-300">B (경유)</div>
+                        <div class="w-10/12 h-2.5 bg-slate-850 rounded-md shadow-md border border-slate-800"></div>
                     </div>
 
                     <!-- 기둥 C -->
                     <div class="peg-zone relative flex flex-col justify-end items-center h-full w-1/3 cursor-pointer" data-peg="2">
-                        <div class="w-3.5 h-[190px] bg-gradient-to-b from-slate-600 to-slate-800 rounded-t shadow-inner relative transition-all duration-200 hover:from-indigo-500 hover:to-indigo-700" id="peg-stem-2"></div>
-                        <div class="absolute -top-7 left-1/2 -translate-x-1/2 text-xs font-bold bg-slate-800 border border-slate-700 px-3 py-0.5 rounded-full shadow-md text-cyan-300">C (도착)</div>
-                        <div class="w-11/12 h-3.5 bg-slate-800 rounded-lg shadow-md border border-slate-700/80"></div>
+                        <div class="w-2 h-[150px] bg-gradient-to-b from-slate-600 to-slate-800 rounded-t shadow-inner relative transition-all duration-200 hover:from-indigo-500 hover:to-indigo-700" id="peg-stem-2"></div>
+                        <div class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-bold bg-slate-850 border border-slate-800 px-2.5 py-0.5 rounded-full shadow-md text-cyan-300">C (도착)</div>
+                        <div class="w-10/12 h-2.5 bg-slate-850 rounded-md shadow-md border border-slate-800"></div>
                     </div>
 
                     <!-- 원반들을 올려놓는 절대좌표 인터랙티브 레이어 -->
                     <div id="disksLayer" class="absolute inset-0 pointer-events-none"></div>
                 </div>
 
-                <div class="mt-4 text-center text-[11px] text-slate-500">
-                    * 원반을 잡아끌어 다른 기둥 위에 떨어뜨리거나, 기둥 영역을 터치하여 이동해 보세요.
+                <div class="mt-3 text-center text-[10px] text-slate-600">
+                    * 원반을 잡아 다른 기둥 영역으로 밀어놓거나 기둥을 눌러 옮기세요.
                 </div>
             </div>
 
             <!-- 하단 탭 영역: 실시간 기록 VS 수학적 해설 -->
-            <div class="bg-slate-800/40 rounded-2xl border border-slate-700/50 shadow-xl overflow-hidden flex flex-col h-80">
+            <div class="bg-slate-900/40 rounded-xl border border-slate-850 shadow-xl overflow-hidden flex flex-col h-64">
                 
                 <!-- 탭 버튼 헤더 -->
-                <div class="flex border-b border-slate-700 bg-slate-800/80 p-1">
-                    <button id="tabLogBtn" class="flex-1 py-3 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition bg-indigo-600 text-white" onclick="switchTab('log')">
-                        <i data-lucide="clipboard-list" class="w-4 h-4"></i>
-                        <span>실시간 이동 경로 기록</span>
+                <div class="flex border-b border-slate-850 bg-slate-900/80 p-1">
+                    <button id="tabLogBtn" class="flex-1 py-2 px-3 rounded-lg font-bold text-xs flex items-center justify-center gap-1.5 transition bg-indigo-600 text-white" onclick="switchTab('log')">
+                        <i data-lucide="clipboard-list" class="w-3.5 h-3.5"></i>
+                        <span>실시간 이동 기록</span>
                     </button>
-                    <button id="tabMathBtn" class="flex-1 py-3 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition text-slate-400 hover:text-slate-200" onclick="switchTab('math')">
-                        <i data-lucide="function-square" class="w-4 h-4"></i>
-                        <span>수학적 공식과 규칙 이론</span>
+                    <button id="tabMathBtn" class="flex-1 py-2 px-3 rounded-lg font-bold text-xs flex items-center justify-center gap-1.5 transition text-slate-400 hover:text-slate-200" onclick="switchTab('math')">
+                        <i data-lucide="function-square" class="w-3.5 h-3.5"></i>
+                        <span>수학적 공식 이론</span>
                     </button>
                 </div>
 
                 <!-- 탭 컨텐츠 1: 실시간 기록 로그 -->
-                <div id="tabLogContent" class="flex-1 overflow-y-auto p-4">
-                    <table class="w-full text-left text-xs border-collapse">
-                        <thead class="sticky top-0 bg-slate-900/90 text-slate-400 font-bold border-b border-slate-800 z-10">
+                <div id="tabLogContent" class="flex-1 overflow-y-auto p-3">
+                    <table class="w-full text-left text-[11px] border-collapse">
+                        <thead class="sticky top-0 bg-slate-900 text-slate-400 font-bold border-b border-slate-850 z-10">
                             <tr>
-                                <th class="p-2.5 w-16 text-center">단계</th>
-                                <th class="p-2.5 w-28 text-center">원반명</th>
-                                <th class="p-2.5 text-center">이동 방향</th>
-                                <th class="p-2.5 w-32 text-center">행동 유형</th>
+                                <th class="p-2 w-14 text-center">단계</th>
+                                <th class="p-2 w-24 text-center">원반크기</th>
+                                <th class="p-2 text-center">이동 방향</th>
+                                <th class="p-2 w-28 text-center">조작 유형</th>
                             </tr>
                         </thead>
-                        <tbody id="logBody" class="divide-y divide-slate-800/50">
+                        <tbody id="logBody" class="divide-y divide-slate-950/40">
                             <tr id="emptyLogMsg">
-                                <td colspan="4" class="p-12 text-center text-slate-500">
-                                    <i data-lucide="history" class="w-10 h-10 mx-auto mb-2 opacity-30"></i>
-                                    이동이 발생하면 여기에 자세한 단계가 정리됩니다.
+                                <td colspan="4" class="p-8 text-center text-slate-600">
+                                    <i data-lucide="history" class="w-8 h-8 mx-auto mb-2 opacity-30"></i>
+                                    이동이 발생하면 단계별 실시간 데이터가 정리됩니다.
                                 </td>
                             </tr>
                         </tbody>
@@ -257,21 +257,20 @@
                 </div>
 
                 <!-- 탭 컨텐츠 2: 수학 학습 요약 -->
-                <div id="tabMathContent" class="hidden flex-1 overflow-y-auto p-5 text-xs text-slate-300 space-y-4">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-700/40">
-                            <h4 class="font-bold text-indigo-300 text-sm mb-1.5">점화식과 재귀적 접근</h4>
-                            <p class="leading-relaxed text-slate-300">
-                                $n$개의 원반을 이동시키는 횟수 $T(n)$은 다음과 같습니다.<br>
-                                <span class="block my-2 text-center text-base font-extrabold text-indigo-400">$T(n) = 2T(n-1) + 1$</span>
-                                맨 밑 원반 하나를 옮기기 전에 위쪽 $n-1$개 원반을 옮기고, 다시 $n-1$개 원반을 얹어야 하기 때문에 더블 곱하기 구조를 띱니다.
+                <div id="tabMathContent" class="hidden flex-1 overflow-y-auto p-4 text-[11px] text-slate-300 space-y-3">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div class="bg-slate-950/40 p-3 rounded-lg border border-slate-850">
+                            <h4 class="font-bold text-indigo-300 text-xs mb-1">점화식과 수학적 모델</h4>
+                            <p class="leading-relaxed text-slate-400">
+                                $n$개의 원반을 이동시키는 최적의 횟수 $T(n)$은 다음과 같습니다.<br>
+                                <span class="block my-1.5 text-center text-sm font-extrabold text-indigo-400">$T(n) = 2T(n-1) + 1$</span>
+                                맨 아래 원반을 옮기기 위해 위쪽 $n-1$개를 보조 기둥에 정리해 두고, 다시 쌓아올리는 연속적인 재귀 구조를 나타냅니다.
                             </p>
                         </div>
-                        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-700/40">
-                            <h4 class="font-bold text-emerald-300 text-sm mb-1.5">이진법과 연계성</h4>
-                            <p class="leading-relaxed text-slate-300">
-                                원반의 개수가 늘어날 때마다 상태 변화는 이진수의 비트 변화와 완벽하게 일치합니다.<br>
-                                매 단계마다 가장 하위 비트가 바뀔 때 어떤 원반이 이동하는지 규칙성을 파악할 수 있는 고등 알고리즘의 기초가 됩니다.
+                        <div class="bg-slate-950/40 p-3 rounded-lg border border-slate-850">
+                            <h4 class="font-bold text-emerald-300 text-xs mb-1">이진법과 상태 변화</h4>
+                            <p class="leading-relaxed text-slate-400">
+                                원반의 개수가 $n$개일 때, 각 원반이 이동하는 순서와 기둥 결정론은 이진수의 비트 패턴 및 그레이 코드(Gray Code)와 완벽히 대응됩니다.
                             </p>
                         </div>
                     </div>
@@ -283,35 +282,35 @@
     </main>
 
     <!-- 푸터 정보 -->
-    <footer class="bg-slate-950 border-t border-slate-800 text-center py-4 text-xs text-slate-500 mt-6">
-        하노이의 탑 교육용 인터랙티브 웹 시뮬레이터 | HTML5, Tailwind CSS & JavaScript 구현
+    <footer class="bg-slate-950 border-t border-slate-900 text-center py-3 text-[10px] text-slate-600 mt-6">
+        하노이의 탑 교육용 인터랙티브 웹 시뮬레이터 | HTML5, Tailwind CSS & JavaScript
     </footer>
 
     <!-- 성공 모달 팝업 -->
-    <div id="successModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center z-50 hidden p-4">
-        <div class="bg-slate-800 rounded-2xl max-w-md w-full p-6 text-center shadow-2xl border border-indigo-500/30 transform scale-95 transition-all duration-300">
-            <div class="w-16 h-16 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mx-auto mb-4 border border-emerald-500/30">
-                <i data-lucide="crown" class="w-8 h-8"></i>
+    <div id="successModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center z-50 hidden p-4">
+        <div class="bg-slate-900 rounded-xl max-w-sm w-full p-5 text-center shadow-2xl border border-indigo-500/20 transform scale-95 transition-all duration-300">
+            <div class="w-12 h-12 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mx-auto mb-3 border border-emerald-500/20">
+                <i data-lucide="crown" class="w-6 h-6"></i>
             </div>
-            <h3 class="text-2xl font-bold text-slate-100">축하합니다!</h3>
-            <p class="text-sm text-slate-400 mt-2">하노이의 탑 시뮬레이션을 무사히 완료했습니다.</p>
+            <h3 class="text-lg font-bold text-slate-100">축하합니다!</h3>
+            <p class="text-xs text-slate-400 mt-1">원반을 성공적으로 기둥에 안착시켰습니다.</p>
             
-            <div class="my-5 p-4 bg-slate-900/80 rounded-xl text-left border border-slate-700 space-y-1.5">
-                <div class="flex justify-between text-xs text-slate-400">
-                    <span>최종 사용한 이동:</span>
+            <div class="my-4 p-3 bg-slate-950 rounded-lg text-left border border-slate-800 space-y-1">
+                <div class="flex justify-between text-[11px] text-slate-400">
+                    <span>최종 이동:</span>
                     <span id="finalMoveCount" class="font-bold text-emerald-400">0회</span>
                 </div>
-                <div class="flex justify-between text-xs text-slate-400">
+                <div class="flex justify-between text-[11px] text-slate-400">
                     <span>이론상 최소 이동:</span>
                     <span id="finalMinCount" class="font-bold text-indigo-400">127회</span>
                 </div>
-                <div class="flex justify-between text-xs text-slate-400">
+                <div class="flex justify-between text-[11px] text-slate-400">
                     <span>성공 등급:</span>
                     <span id="finalGrade" class="font-bold text-yellow-400">계산 중</span>
                 </div>
             </div>
 
-            <button id="btnModalClose" class="w-full py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-bold text-sm shadow-lg transition">
+            <button id="btnModalClose" class="w-full py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg font-bold text-xs shadow-md transition">
                 확인 및 닫기
             </button>
         </div>
@@ -342,7 +341,7 @@
                 osc.type = type;
                 osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
                 
-                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
                 gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
                 
                 osc.connect(gain);
@@ -356,20 +355,20 @@
         }
 
         function playMoveSound() {
-            playTone(350, 'sine', 0.15);
-            setTimeout(() => playTone(550, 'sine', 0.15), 50);
+            playTone(380, 'sine', 0.12);
+            setTimeout(() => playTone(580, 'sine', 0.12), 40);
         }
 
         function playErrorSound() {
-            playTone(180, 'sawtooth', 0.3);
+            playTone(180, 'sawtooth', 0.25);
         }
 
         function playSuccessSound() {
             const notes = [261.63, 329.63, 392.00, 523.25];
             notes.forEach((freq, idx) => {
                 setTimeout(() => {
-                    playTone(freq, 'triangle', 0.4);
-                }, idx * 100);
+                    playTone(freq, 'triangle', 0.35);
+                }, idx * 90);
             });
         }
 
@@ -384,14 +383,14 @@
         let isPlaying = false;
         let selectedPeg = null;
         let logList = [];
-        let isUserModified = false; // 수동으로 조작해버렸는지 판별
+        let isUserModified = false; 
 
         // 드래그앤드롭 상태 변수
         let dragElement = null;
         let activeDragPeg = null;
         let initialX, initialY;
 
-        // 원반 색상 정의 (프리미엄 다크 네온 그라데이션)
+        // 원반 색상 정의 (프리미엄 세련된 네온 톤)
         const diskGradients = [
             'from-pink-500 to-rose-600 border-pink-400',
             'from-amber-400 to-orange-500 border-amber-300',
@@ -466,8 +465,8 @@
             isUserModified = false;
             clearPegHighlights();
             completionBadge.classList.add('hidden');
-            statusMessage.textContent = "상태: 새 학습 게임 준비 완료";
-            statusMessage.className = "text-xs font-semibold text-slate-300";
+            statusMessage.textContent = "상태: 새 게임 준비 완료";
+            statusMessage.className = "text-xs font-semibold text-slate-400";
 
             btnPlay.disabled = false;
             btnPlay.classList.remove('opacity-40', 'cursor-not-allowed');
@@ -481,7 +480,7 @@
             updateEfficiency();
         }
 
-        // 원반 렌더러 및 이벤트 주입
+        // 원반 렌더러 및 이벤트 주입 (원반 크기 최적화 패치 버전)
         function renderDisks() {
             disksLayer.innerHTML = '';
             const pegZones = document.querySelectorAll('.peg-zone');
@@ -496,34 +495,38 @@
 
                 const currentPegDisks = pegs[pegIdx];
                 currentPegDisks.forEach((diskSize, idx) => {
-                    const minWidth = 32;
-                    const maxWidth = 95;
-                    let widthPercent = minWidth;
+                    // 기둥 하나 너비(zoneRect.width) 안에서만 놀도록 가로 폭 스케일링 전면 수정
+                    // 기존: 전체 폭의 30%~90% -> 수정: 기둥 한 칸 내부의 40% ~ 85%
+                    const zoneWidth = zoneRect.width;
+                    const minWidth = zoneWidth * 0.40;
+                    const maxWidth = zoneWidth * 0.85;
+                    
+                    let diskWidth = minWidth;
                     if (N > 1) {
-                        widthPercent = minWidth + ((diskSize - 1) / (N - 1)) * (maxWidth - minWidth);
+                        diskWidth = minWidth + ((diskSize - 1) / (N - 1)) * (maxWidth - minWidth);
                     }
 
-                    const bottomOffset = 14 + (idx * 23); // 침목 높이 14px + 원반 높이
+                    const bottomOffset = 10 + (idx * 18); // 침목 마진 + 원반 세로 누적 간격
 
-                    // 드래그 가능 여부 (가장 위에 쌓여있는 원반만 움직일 수 있음)
+                    // 드래그 가능 여부 (가장 위에 쌓여있는 원반만 움직임)
                     const isTopDisk = (idx === currentPegDisks.length - 1);
 
                     const diskEl = document.createElement('div');
-                    diskEl.className = `disk absolute flex items-center justify-center text-[10px] font-extrabold text-white rounded-lg shadow-lg bg-gradient-to-r ${diskGradients[(diskSize - 1) % diskGradients.length]} border-t border-b-2`;
-                    diskEl.style.width = `${widthPercent}%`;
-                    diskEl.style.height = '21px';
-                    diskEl.style.left = `calc(${centerX}px - ${widthPercent / 2}%)`;
+                    // 원반 세로폭 슬림화(height: 16px) 및 모서리 둥글기 최적화
+                    diskEl.className = `disk absolute flex items-center justify-center text-[9px] font-extrabold text-white rounded-md shadow-md bg-gradient-to-r ${diskGradients[(diskSize - 1) % diskGradients.length]} border-t border-b`;
+                    diskEl.style.width = `${diskWidth}px`;
+                    diskEl.style.height = '16px';
+                    diskEl.style.left = `${centerX - (diskWidth / 2)}px`;
                     diskEl.style.bottom = `${bottomOffset}px`;
                     diskEl.setAttribute('data-size', diskSize);
                     diskEl.setAttribute('data-peg', pegIdx);
                     
                     if (isTopDisk) {
                         diskEl.classList.add('cursor-grab', 'pointer-events-auto');
-                        // 마우스 및 터치 이벤트 달기
                         diskEl.addEventListener('mousedown', onDragStart);
                         diskEl.addEventListener('touchstart', onDragStart, { passive: false });
                     } else {
-                        diskEl.classList.add('opacity-95', 'pointer-events-none');
+                        diskEl.classList.add('opacity-90', 'pointer-events-none');
                     }
 
                     diskEl.textContent = diskSize;
@@ -535,12 +538,11 @@
         // 드래그 앤 드롭 로직
         function onDragStart(e) {
             if (isPlaying) {
-                showStatusMessage("알림: 자동 실행 중에는 드래그할 수 없습니다.", "text-amber-400 font-bold");
+                showStatusMessage("알림: 자동 실행 중에는 조작할 수 없습니다.", "text-amber-400 font-bold");
                 return;
             }
             initAudio();
 
-            // 터치 이벤트 대응
             const clientX = e.type.startsWith('touch') ? e.touches[0].clientX : e.clientX;
             const clientY = e.type.startsWith('touch') ? e.touches[0].clientY : e.clientY;
 
@@ -549,7 +551,6 @@
 
             dragElement.classList.add('dragging');
             
-            // 기존 좌표 파악
             const rect = dragElement.getBoundingClientRect();
             initialX = clientX - rect.left - (rect.width / 2);
             initialY = clientY - rect.top - (rect.height / 2);
@@ -569,7 +570,6 @@
 
             const canvasRect = hanoiCanvas.getBoundingClientRect();
             
-            // 캔버스 내에서의 드래그 좌표 보정
             const x = clientX - canvasRect.left - (dragElement.offsetWidth / 2);
             const y = canvasRect.bottom - clientY - (dragElement.offsetHeight / 2);
 
@@ -586,7 +586,6 @@
             document.removeEventListener('touchend', onDragEnd);
 
             const canvasRect = hanoiCanvas.getBoundingClientRect();
-            // 손을 떼었을 때 어느 기둥과 인접해있는지 체크
             const releaseX = e.type.startsWith('touch') ? e.changedTouches[0].clientX : e.clientX;
             
             const relXInCanvas = releaseX - canvasRect.left;
@@ -602,23 +601,21 @@
             dragElement.classList.remove('dragging');
 
             if (activeDragPeg !== targetPeg) {
-                // 실제로 기둥을 변경하려고 시도할 때만 무효화/조정
                 const success = moveDisk(activeDragPeg, targetPeg, false);
                 if (!success) {
                     playErrorSound();
-                    renderDisks(); // 제자리로 롤백
+                    renderDisks(); 
                 } else {
                     playMoveSound();
                     invalidateAutoSim();
                 }
             } else {
-                renderDisks(); // 자기 기둥에 떨어진 경우 원복
+                renderDisks(); 
             }
 
             dragElement = null;
         }
 
-        // 수동 모드로 변형되었을 때 자동 재생 기능 안전장치 작동
         function invalidateAutoSim() {
             isUserModified = true;
             btnPlay.disabled = true;
@@ -635,13 +632,13 @@
 
             if (selectedPeg === null) {
                 if (pegs[pegIdx].length === 0) {
-                    showStatusMessage("알림: 빈 기둥입니다. 원반이 있는 기둥을 선택하세요.", "text-rose-400 font-semibold");
+                    showStatusMessage("알림: 빈 기둥입니다. 원반이 있는 기둥을 고르세요.", "text-rose-400 font-semibold");
                     playErrorSound();
                     return;
                 }
                 selectedPeg = pegIdx;
                 highlightPeg(pegIdx);
-                showStatusMessage(`${String.fromCharCode(65 + pegIdx)} 기둥이 선택되었습니다. 옮길 목표 기둥을 선택하세요.`, "text-indigo-400 font-bold");
+                showStatusMessage(`${String.fromCharCode(65 + pegIdx)} 기둥이 선택되었습니다. 옮길 목표 기둥을 터치하세요.`, "text-indigo-400 font-bold");
             } else {
                 const from = selectedPeg;
                 const to = pegIdx;
@@ -675,11 +672,10 @@
 
             const movingDisk = fromPeg[fromPeg.length - 1];
 
-            // 룰체크: 기둥에 기존 원반이 있으면 더 작은 원반만 적재 가능
             if (toPeg.length > 0) {
                 const targetTop = toPeg[toPeg.length - 1];
                 if (movingDisk > targetTop) {
-                    showStatusMessage(`이동 불가: 더 큰 원반(${movingDisk})은 작은 원반(${targetTop}) 위에 올 수 없습니다.`, "text-rose-400 font-bold");
+                    showStatusMessage(`이동 불가: 더 큰 원반(${movingDisk})은 작은 원반(${targetTop}) 위에 갈 수 없습니다.`, "text-rose-400 font-bold");
                     return false;
                 }
             }
@@ -718,7 +714,7 @@
                 efficiencyText.textContent = "최적 경로 진행 중 (100%)";
                 efficiencyText.className = "font-semibold text-indigo-400";
             } else {
-                efficiencyText.textContent = `경로 수정 발생 (${efficiency}% 효율)`;
+                efficiencyText.textContent = `경로 우회 발생 (${efficiency}% 효율)`;
                 efficiencyText.className = "font-semibold text-amber-400";
             }
         }
@@ -731,16 +727,15 @@
             }
 
             if (isUserModified) {
-                hintText.textContent = "사용자 임의 이동이 발생하여 최적의 경로를 재분석하고 있습니다. '처음으로'를 누르면 이론적 단계 힌트가 재개됩니다.";
+                hintText.textContent = "사용자 임의 이동이 발생하여 실시간 순서 분석이 중단되었습니다. '처음으로'를 누르면 이론식 자동화 힌트가 다시 시작됩니다.";
                 return;
             }
 
-            // 자동 재생 중이거나 아직 이론 단계를 따를 때
             if (autoStepIndex < autoMoveList.length) {
                 const nextStep = autoMoveList[autoStepIndex];
                 const fromLabel = String.fromCharCode(65 + nextStep.from);
                 const toLabel = String.fromCharCode(65 + nextStep.to);
-                hintText.innerHTML = `최적의 다음 이동: <strong>${fromLabel} 기둥</strong>의 맨 위 원반을 <strong>${toLabel} 기둥</strong>으로 옮기세요.`;
+                hintText.innerHTML = `최적의 다음 이동: <strong>${fromLabel} 기둥</strong>의 맨 위 원반을 <strong>${toLabel} 기둥</strong>으로 이동하세요.`;
             }
         }
 
@@ -757,7 +752,7 @@
             for (let i = 0; i < 3; i++) {
                 const stem = document.getElementById(`peg-stem-${i}`);
                 if (stem) {
-                    stem.className = "w-3.5 h-[190px] bg-gradient-to-b from-slate-600 to-slate-800 rounded-t shadow-inner relative transition-all duration-200 hover:from-indigo-500 hover:to-indigo-700";
+                    stem.className = "w-2 h-[150px] bg-gradient-to-b from-slate-600 to-slate-800 rounded-t shadow-inner relative transition-all duration-200 hover:from-indigo-500 hover:to-indigo-700";
                 }
             }
         }
@@ -769,7 +764,7 @@
                 diskSize,
                 fromStr,
                 toStr,
-                type: isAuto ? "자동 시뮬레이션" : "사용자 수동 조작"
+                type: isAuto ? "자동 시뮬레이션" : "사용자 조작"
             };
             logList.unshift(logItem);
             renderLogs();
@@ -794,22 +789,22 @@
                 tr.className = "log-row hover:bg-slate-800/40 transition-colors";
                 
                 const typeBadge = log.type === "자동 시뮬레이션" 
-                    ? `<span class="px-2.5 py-0.5 bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 rounded text-[10px] font-semibold">${log.type}</span>`
-                    : `<span class="px-2.5 py-0.5 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded text-[10px] font-semibold">${log.type}</span>`;
+                    ? `<span class="px-2 py-0.5 bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 rounded text-[9px] font-semibold">${log.type}</span>`
+                    : `<span class="px-2 py-0.5 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded text-[9px] font-semibold">${log.type}</span>`;
 
                 tr.innerHTML = `
-                    <td class="p-2.5 text-center font-bold text-slate-500 border-r border-slate-800">${log.step}</td>
-                    <td class="p-2.5 text-center border-r border-slate-800">
-                        <span class="inline-block px-2 py-0.5 rounded text-[10px] font-semibold text-white bg-gradient-to-r ${diskGradients[(log.diskSize - 1) % diskGradients.length]} border border-white/15 shadow-sm">
+                    <td class="p-2 text-center font-bold text-slate-500 border-r border-slate-800/80">${log.step}</td>
+                    <td class="p-2 text-center border-r border-slate-800/80">
+                        <span class="inline-block px-2 py-0.5 rounded text-[9px] font-semibold text-white bg-gradient-to-r ${diskGradients[(log.diskSize - 1) % diskGradients.length]} border border-white/10 shadow-sm">
                             원반 ${log.diskSize}
                         </span>
                     </td>
-                    <td class="p-2.5 text-center font-medium">
+                    <td class="p-2 text-center font-medium">
                         <span class="text-indigo-400 font-bold">${log.fromStr}</span> 
-                        <i data-lucide="chevrons-right" class="inline-block w-3.5 h-3.5 mx-1 text-slate-500 align-middle"></i> 
+                        <i data-lucide="chevrons-right" class="inline-block w-3 h-3 mx-1 text-slate-500 align-middle"></i> 
                         <span class="text-emerald-400 font-bold">${log.toStr}</span>
                     </td>
-                    <td class="p-2.5 text-center border-l border-slate-800">${typeBadge}</td>
+                    <td class="p-2 text-center border-l border-slate-800/80">${typeBadge}</td>
                 `;
                 logBody.appendChild(tr);
             });
@@ -824,7 +819,7 @@
                 playSuccessSound();
                 
                 completionBadge.classList.remove('hidden');
-                statusMessage.innerHTML = "🏆 <strong>성공</strong>: 하노이의 탑 시뮬레이션이 성공적으로 완수되었습니다!";
+                statusMessage.innerHTML = "🏆 <strong>완료</strong>: 모든 원반이 기둥 C에 정렬되었습니다.";
                 statusMessage.className = "text-xs font-semibold text-emerald-400 animate-pulse";
 
                 const minNum = Math.pow(2, N) - 1;
@@ -833,11 +828,11 @@
 
                 let grade = "";
                 if (moveCount === minNum) {
-                    grade = "최적 경로 완성! S급 🏆";
+                    grade = "최적 경로 성공! S급 🏆";
                 } else if (moveCount <= minNum * 1.5) {
-                    grade = "준수한 경로 성공! A급 👍";
+                    grade = "훌륭합니다! A급 👍";
                 } else {
-                    grade = "이동 횟수는 많았으나 끝까지 완료했습니다! B급 🎉";
+                    grade = "끝까지 성공하셨습니다! B급 🎉";
                 }
                 document.getElementById('finalGrade').textContent = grade;
 
@@ -845,11 +840,10 @@
                     successModal.classList.remove('hidden');
                     successModal.querySelector('div').classList.remove('scale-95');
                     successModal.querySelector('div').classList.add('scale-100');
-                }, 500);
+                }, 400);
             }
         }
 
-        // 자동 시뮬레이션 루프
         function playNextStep() {
             if (autoStepIndex >= autoMoveList.length) {
                 stopSimulation();
@@ -866,7 +860,7 @@
                 updateHint();
             } else {
                 stopSimulation();
-                showStatusMessage("알림: 자동 진행 오류가 감지되었습니다.", "text-rose-500");
+                showStatusMessage("알림: 자동 진행 감지 문제 해결 필요", "text-rose-500");
             }
         }
 
@@ -878,7 +872,7 @@
             }
             playIcon.setAttribute('data-lucide', 'play');
             playText.textContent = "자동 시작";
-            btnPlay.className = "flex flex-col items-center justify-center py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl transition-all shadow-lg shadow-indigo-950/50 border border-indigo-400/20";
+            btnPlay.className = "flex flex-col items-center justify-center py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg transition-all shadow-md shadow-indigo-950/50 border border-indigo-400/20";
             lucide.createIcons();
         }
 
@@ -891,7 +885,7 @@
             isPlaying = true;
             playIcon.setAttribute('data-lucide', 'pause');
             playText.textContent = "일시 정지";
-            btnPlay.className = "flex flex-col items-center justify-center py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-900 rounded-xl transition-all shadow-lg shadow-amber-950/50 border border-amber-300/20";
+            btnPlay.className = "flex flex-col items-center justify-center py-2 bg-amber-500 hover:bg-amber-400 text-slate-900 rounded-lg transition-all shadow-md shadow-amber-950/50 border border-amber-300/20";
             lucide.createIcons();
 
             playNextStep();
@@ -905,7 +899,6 @@
             statusMessage.className = `text-xs ${className}`;
         }
 
-        // 탭 전환 기능
         function switchTab(tabId) {
             const logBtn = document.getElementById('tabLogBtn');
             const mathBtn = document.getElementById('tabMathBtn');
@@ -913,34 +906,30 @@
             const mathContent = document.getElementById('tabMathContent');
 
             if (tabId === 'log') {
-                logBtn.className = "flex-1 py-3 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition bg-indigo-600 text-white";
-                mathBtn.className = "flex-1 py-3 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition text-slate-400 hover:text-slate-200";
+                logBtn.className = "flex-1 py-2 px-3 rounded-lg font-bold text-xs flex items-center justify-center gap-1.5 transition bg-indigo-600 text-white";
+                mathBtn.className = "flex-1 py-2 px-3 rounded-lg font-bold text-xs flex items-center justify-center gap-1.5 transition text-slate-400 hover:text-slate-200";
                 logContent.classList.remove('hidden');
                 mathContent.classList.add('hidden');
             } else {
-                mathBtn.className = "flex-1 py-3 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition bg-indigo-600 text-white";
-                logBtn.className = "flex-1 py-3 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition text-slate-400 hover:text-slate-200";
+                mathBtn.className = "flex-1 py-2 px-3 rounded-lg font-bold text-xs flex items-center justify-center gap-1.5 transition bg-indigo-600 text-white";
+                logBtn.className = "flex-1 py-2 px-3 rounded-lg font-bold text-xs flex items-center justify-center gap-1.5 transition text-slate-400 hover:text-slate-200";
                 mathContent.classList.remove('hidden');
                 logContent.classList.add('hidden');
             }
         }
 
-        // ==========================================
         // 글로벌 이벤트 바인딩
-        // ==========================================
-
-        // 소리 토글 버튼
         btnSound.addEventListener('click', () => {
             isSoundEnabled = !isSoundEnabled;
             if (isSoundEnabled) {
                 initAudio();
                 soundIcon.setAttribute('data-lucide', 'volume-2');
-                soundIcon.className = "w-4 h-4 text-emerald-400";
+                soundIcon.className = "w-3.5 h-3.5 text-emerald-400";
                 soundText.textContent = "소리 켬";
                 playTone(440, 'sine', 0.1);
             } else {
                 soundIcon.setAttribute('data-lucide', 'volume-x');
-                soundIcon.className = "w-4 h-4 text-rose-400";
+                soundIcon.className = "w-3.5 h-3.5 text-rose-400";
                 soundText.textContent = "소리 끔";
             }
             lucide.createIcons();
@@ -954,7 +943,7 @@
         btnPlay.addEventListener('click', () => {
             if (isPlaying) {
                 stopSimulation();
-                showStatusMessage("알림: 자동 시뮬레이션 일시 정지됨");
+                showStatusMessage("알림: 자동 진행 일시 정지됨");
             } else {
                 startSimulation();
             }
@@ -963,7 +952,7 @@
         btnStep.addEventListener('click', () => {
             if (isPlaying) stopSimulation();
             if (autoStepIndex >= autoMoveList.length) {
-                showStatusMessage("모든 알고리즘 단계 완료. 새로 하려면 처음으로를 누르세요.", "text-indigo-400");
+                showStatusMessage("모든 단계 완료.", "text-indigo-400");
                 return;
             }
             playNextStep();
@@ -982,10 +971,8 @@
             }
         });
 
-        // 기둥 터치/클릭 등록
         document.querySelectorAll('.peg-zone').forEach(elem => {
             elem.addEventListener('click', (e) => {
-                // 원반 드래그 클릭과 겹치지 않기 위해 체크
                 if (e.target.classList.contains('disk')) return;
                 const pegIdx = parseInt(elem.getAttribute('data-peg'));
                 handlePegClick(pegIdx);
@@ -1000,12 +987,10 @@
             }, 200);
         });
 
-        // 창 크기가 변경될 때 원반 중심좌표를 다시 정합성 맞춰주는 핸들러
         window.addEventListener('resize', () => {
             renderDisks();
         });
 
-        // 초기 시작 구동
         window.onload = function() {
             initGame();
         };
